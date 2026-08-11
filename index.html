@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="">
+<html class="light" lang="en">
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>MicroVault - Premier SaaS Marketplace</title>
+    <title>MicroVault | Professional SaaS Marketplace</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
     
-    <!-- Library Loading -->
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
@@ -40,7 +39,7 @@
                     "inverse-primary": "#ffb3b6",
                     "surface-tint": "#be0037",
                     "tertiary-fixed-dim": "#bdc7d8",
-                    "surface": "#ffffff",
+                    "surface": "#f9f9f9",
                     "surface-variant": "#e2e2e2",
                     "tertiary-fixed": "#d9e3f4",
                     "on-secondary-container": "#5c6274",
@@ -99,25 +98,36 @@
                     "headline-md": ["Hanken Grotesk"],
                     "headline-lg": ["Hanken Grotesk"],
                     "body-md": ["Inter"],
-                    "geist": ["Geist"]
+                    "display-lg": ["Geist"]
             },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+            }
           },
         },
       }
     </script>
     <style>
-        body { background-color: theme('colors.background'); color: theme('colors.on-background'); font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .hanken { font-family: 'Hanken Grotesk', sans-serif; }
         .glass-panel {
-            background-color: theme('colors.surface');
-            border: 1px solid theme('colors.surface-variant');
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
         .ambient-glow:hover {
-            box-shadow: 0 10px 40px -10px rgba(225, 29, 72, 0.15);
-            border-color: rgba(225, 29, 72, 0.3);
+            box-shadow: 0px 10px 40px rgba(225, 29, 72, 0.15);
         }
-        .sparkline-svg { stroke: theme('colors.primary'); stroke-width: 2; fill: none; }
-        .sparkline-fill { fill: theme('colors.primary'); opacity: 0.1; stroke: none; }
         .hero-glow {
             position: absolute;
             top: 50%;
@@ -129,509 +139,513 @@
             pointer-events: none;
             z-index: -1;
         }
-        .active-glow {
-            box-shadow: 0px 10px 40px rgba(225, 29, 72, 0.15);
-        }
+        .sparkline-svg { stroke: #e11d48; stroke-width: 2; fill: none; }
+        .sparkline-fill { fill: #e11d48; opacity: 0.1; stroke: none; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.02); }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden custom-scrollbar">
-    <div id="root"></div>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased custom-scrollbar">
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { createRoot } = ReactDOM;
-        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+<div id="root"></div>
 
-        // --- Shared Components ---
+<script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
 
-        const TopNavBar = () => {
-            const navigate = useNavigate();
-            return (
-                <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-surface-variant shadow-sm transition-all duration-300 ease-in-out">
-                    <div class="flex justify-between items-center h-16 px-gutter max-w-screen-2xl mx-auto">
-                        <div class="flex items-center gap-sm">
-                            <Link to="/" class="flex items-center gap-sm">
-                                <img alt="MicroVault" class="h-8 w-8 rounded-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" />
-                                <span class="font-headline-md text-[24px] font-bold text-on-surface tracking-tight">MicroVault</span>
-                            </Link>
-                        </div>
-                        <div class="hidden md:flex items-center gap-md">
-                            <Link to="/marketplace" class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT">Marketplace</Link>
-                            <Link to="/marketplace" class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT">Categories</Link>
-                            <a class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT" href="#">How It Works</a>
-                            <a class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT" href="#">Resources</a>
-                        </div>
-                        <div class="flex items-center gap-sm">
-                            <button onClick={() => navigate('/dashboard')} class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-4 py-2 rounded-DEFAULT border border-surface-variant">Alex Dashboard</button>
-                            <button class="bg-primary text-on-primary font-semibold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">Sell Your SaaS</button>
-                        </div>
-                    </div>
-                </nav>
-            );
-        };
+    // --- Components ---
 
-        const Footer = () => (
-            <footer class="w-full py-xl bg-surface-container border-t border-surface-variant">
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-md px-gutter max-w-screen-2xl mx-auto">
-                    <div class="col-span-2 md:col-span-1 flex flex-col gap-sm">
-                        <div class="flex items-center gap-2 mb-4">
-                            <img alt="MicroVault Logo" class="h-6 w-6 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" />
-                            <span class="font-headline-sm text-lg font-bold text-on-surface">MicroVault</span>
+    const Navbar = () => {
+        const navigate = useNavigate();
+        const location = useLocation();
+        
+        return (
+            <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-black/5 shadow-sm transition-all duration-300 ease-in-out">
+                <div className="flex justify-between items-center h-16 px-gutter max-w-screen-2xl mx-auto">
+                    <div className="flex items-center gap-sm">
+                        <Link to="/" className="flex items-center gap-sm group">
+                            <img className="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" alt="Logo" />
+                            <span className="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">MicroVault</span>
+                        </Link>
+                        <nav className="hidden md:flex items-center gap-sm ml-lg">
+                            <Link to="/marketplace" className={`${location.pathname === '/marketplace' ? 'text-primary font-semibold border-b-2 border-primary pb-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-black/5 px-3 py-1 rounded-md'} transition-all`}>Marketplace</Link>
+                            <a href="#" className="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md hover:bg-black/5 px-3 py-1 rounded-md">Categories</a>
+                            <a href="#" className="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md hover:bg-black/5 px-3 py-1 rounded-md">How It Works</a>
+                        </nav>
+                    </div>
+                    <div className="flex items-center gap-md">
+                        <div className="relative hidden lg:block w-64">
+                            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                            <input className="w-full bg-white border border-black/10 rounded-lg pl-10 pr-4 py-2 text-sm text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all placeholder:text-on-surface-variant" placeholder="Search businesses..." type="text" />
                         </div>
-                        <p class="text-sm text-on-surface-variant max-w-[200px]">High-end micro-asset security and marketplace.</p>
-                    </div>
-                    <div class="flex flex-col gap-sm">
-                        <span class="font-semibold text-on-surface mb-2">Company</span>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
-                    </div>
-                    <div class="flex flex-col gap-sm">
-                        <span class="font-semibold text-on-surface mb-2">Marketplace</span>
-                        <Link to="/marketplace" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Browse Listings</Link>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sell Asset</a>
-                    </div>
-                    <div class="flex flex-col gap-sm">
-                        <span class="font-semibold text-on-surface mb-2">Resources</span>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Blog</a>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Guides</a>
-                    </div>
-                    <div class="flex flex-col gap-sm">
-                        <span class="font-semibold text-on-surface mb-2">Legal</span>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
-                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+                        <div className="flex items-center gap-sm">
+                            <Link to="/dashboard" className="hidden sm:block px-4 py-2 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors hover:bg-black/5 rounded-lg border border-black/10">Dashboard</Link>
+                            <button className="bg-primary hover:bg-primary/90 text-on-primary px-5 py-2 rounded-lg font-label-sm text-label-sm font-semibold transition-colors shadow-sm">Sell Your SaaS</button>
+                        </div>
                     </div>
                 </div>
-            </footer>
+            </header>
         );
+    };
 
-        // --- Screens ---
-
-        const HomePage = () => {
-            const navigate = useNavigate();
-            return (
-                <div class="bg-background min-h-screen">
-                    <TopNavBar />
-                    <main class="pt-[64px] relative overflow-hidden">
-                        <section class="relative min-h-[819px] flex flex-col justify-center items-center px-gutter py-xl">
-                            <div class="hero-glow"></div>
-                            <div class="max-w-4xl mx-auto text-center z-10 space-y-lg">
-                                <div class="space-y-sm">
-                                    <h1 class="text-5xl md:text-7xl font-bold font-geist text-on-surface leading-tight">
-                                        Find Your Next <br/>
-                                        <span class="text-primary">Digital Business</span>
-                                    </h1>
-                                    <p class="text-lg text-on-surface-variant max-w-2xl mx-auto">
-                                        Discover verified Micro-SaaS products, AI tools, websites and profitable online businesses ready for their next owner.
-                                    </p>
-                                </div>
-                                <div class="flex flex-col sm:flex-row gap-md justify-center">
-                                    <button onClick={() => navigate('/marketplace')} class="bg-primary text-on-primary font-semibold px-8 py-4 rounded-xl hover:bg-primary/90 transition-all text-lg shadow-lg shadow-primary/20">Explore Marketplace</button>
-                                    <button class="bg-white border border-outline/20 text-on-surface font-semibold px-8 py-4 rounded-xl hover:bg-surface-container transition-colors text-lg">Sell Your SaaS</button>
-                                </div>
-                                <div class="glass-panel rounded-2xl p-md mt-xl w-full max-w-3xl mx-auto flex flex-col gap-sm">
-                                    <div class="relative flex items-center">
-                                        <span class="material-symbols-outlined absolute left-4 text-outline">search</span>
-                                        <input class="w-full bg-white border border-outline/20 rounded-xl py-3 pl-12 pr-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" placeholder="Search businesses, SaaS, AI tools..." />
-                                    </div>
-                                    <div class="flex flex-wrap gap-xs justify-center pt-xs">
-                                        {['SaaS', 'AI', 'Websites', 'Mobile Apps'].map(cat => (
-                                            <button key={cat} class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors text-xs border border-outline/10">{cat}</button>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                        <section class="px-gutter py-xl max-w-screen-2xl mx-auto space-y-lg relative z-10">
-                            <div class="text-center md:text-left">
-                                <h2 class="text-3xl font-bold text-on-surface">Businesses Worth Exploring</h2>
-                                <p class="text-on-surface-variant">Discover digital businesses with real revenue and potential.</p>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
-                                {[
-                                    { name: "AI Invoice Pro", desc: "AI invoicing platform", mrr: "₹6,50,000", profit: "₹4,25,000", price: "₹79,00,000", path: "/listing/ai-invoice-pro" },
-                                    { name: "SaaSMetrics", desc: "Analytics for developers", mrr: "₹2,10,000", profit: "₹1,50,000", price: "₹25,00,000" },
-                                    { name: "GhostWriter AI", desc: "Content automation", mrr: "₹8,00,000", profit: "₹6,00,000", price: "₹1,10,00,000" }
-                                ].map((biz, i) => (
-                                    <div key={i} onClick={() => biz.path && navigate(biz.path)} class="glass-panel rounded-2xl p-md hover:shadow-xl transition-all duration-300 flex flex-col gap-md relative overflow-hidden group cursor-pointer">
-                                        <div class="flex justify-between items-start z-10">
-                                            <div>
-                                                <h3 class="text-xl font-bold text-on-surface">{biz.name}</h3>
-                                                <p class="text-sm text-on-surface-variant mt-1">{biz.desc}</p>
-                                            </div>
-                                            <div class="flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 rounded-full px-2 py-1 text-xs">
-                                                <span class="material-symbols-outlined text-[14px]">verified</span>
-                                                <span>Revenue Verified</span>
-                                            </div>
-                                        </div>
-                                        <div class="grid grid-cols-2 gap-sm z-10">
-                                            <div class="bg-surface-container-lowest p-sm rounded-xl border border-outline/10 shadow-sm">
-                                                <p class="text-xs text-outline mb-1">MRR</p>
-                                                <p class="text-lg font-bold text-on-surface">{biz.mrr}</p>
-                                            </div>
-                                            <div class="bg-surface-container-lowest p-sm rounded-xl border border-outline/10 shadow-sm">
-                                                <p class="text-xs text-outline mb-1">Profit</p>
-                                                <p class="text-lg font-bold text-on-surface">{biz.profit}</p>
-                                            </div>
-                                        </div>
-                                        <div class="flex justify-between items-end mt-auto pt-sm border-t border-outline/10 z-10">
-                                            <div>
-                                                <p class="text-xs text-outline">Asking Price</p>
-                                                <p class="text-2xl text-primary font-bold mt-1">{biz.price}</p>
-                                            </div>
-                                            <button class="bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-on-surface p-2 rounded-xl transition-colors">
-                                                <span class="material-symbols-outlined">arrow_forward</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
-                    </main>
-                    <Footer />
-                </div>
-            );
-        };
-
-        const MarketplacePage = () => {
-            const navigate = useNavigate();
-            const listings = [
-                { id: 1, name: "AutoMailr", type: "Marketing Tech", mrr: "₹1.2L", arr: "₹14.4L", profit: "82%", growth: "14%", price: "₹42L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAaKDn6WEmHb0yzDV2FKvZHhzEA_mqBl0sBuYOyK_5Tvsnsl9G_dQOppGM5QMQe0aQOIypHJ_8Uykmh0JwunbLYl5HNXh5fjJ-SpPFdNb-mLnVuvRqmJwmbQpWsizdj-SbCuzG8m3Myd3rKTQIx3jJfqUy0iIdf5H6iYERlt1QOFExu-FsrfLIMfbW-xCeT6sqhgSL-1zgKSILQD0j4OwOaHdyxVOqaLTp_H14WzjDzRinLtQdcTVrEmQ" },
-                { id: 2, name: "API Guard", type: "DevTools", mrr: "₹45k", arr: "₹5.4L", profit: "91%", growth: "8%", price: "₹15L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCGV--UsTQ01iliuzyNmXmMWKBLqG1yakX4pgkj9_h2LV0tSk5M-j3TYY_G5n0y1PvyArh9n7mfgRlGH8apU8xdds468BDM1p-x6nu7grHFNG83FGUcMIK064Vhj4gNUuvYafd1c9HowwwG9Qa45rYFgWq_JRWqiLJ3rk2RrN2CKcvu2Be5P0ZnErUw2v38_HVsHaEQ81oBq3apFkDvWQbjprU09SNH6SgiVuPmNs7afRcIn-NFGubd_Q" },
-                { id: 3, name: "Visionary.ai", type: "AI App", mrr: "₹2.8L", arr: "₹33.6L", profit: "65%", growth: "22%", price: "₹95L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCaq1rcmr14CAfYopCQBg-kF4IaKXVi6CmN_ZC0W7JXMGVepof_CHiA2YPvrtQpG-ajVsqOyWmHzPNxILcTvbTqkEh79978daR8XAFz7eGBNvKbzLOf42uz1mTMpdxi3CGCv-SadqFVxu6HUB33Zia0eKewB88qG-O6m0Ev7i-8DGlOhHFjAQhQr8lUhjfozxoTObKIWrBZoXn9tAp-VGx_85WyC1jTINL8KGHKl1nvKW2Fk7WwR1C1Kg" },
-                { id: 4, name: "AI Invoice Pro", type: "FinTech", mrr: "₹6.5L", arr: "₹78L", profit: "65%", growth: "18%", price: "₹79L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB0tE6WgSgCOnjFX0aZrmp9haQBcwNJ0V2V4gJb_6UmqC91-mWyOaLRZd65W2QSxFugb4VIsWWRuMcWYRcUbIZHgLe-GznKJn8I7OotFg-Ct1-LOlzyQVA5XKqEwPXuyF8CpIxVf8d71moQKwwYhYHKb9nQrN-XZHPrkswTVqWb-ByVCkrBVBd-BF9PDoSHyAQS1436ym5UEijGib-YbRoG8hhA7toZGakHQyb57L5zz3i3UPdT41kPPg" }
-            ];
-
-            return (
-                <div class="bg-background min-h-screen">
-                    <TopNavBar />
-                    <main class="pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full flex flex-col gap-lg lg:flex-row">
-                        <aside class="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-24 h-fit">
-                            <div class="bg-white border border-black/10 shadow-sm flex flex-col gap-xs p-md rounded-xl">
-                                <div class="mb-md border-b border-black/10 pb-md">
-                                    <h2 class="text-xl font-bold text-on-surface">Filters</h2>
-                                    <p class="text-sm text-on-surface-variant">Narrow your search</p>
-                                </div>
-                                <nav class="flex flex-col gap-2">
-                                    {['SaaS Type', 'Revenue Range', 'Profit Margin', 'Tech Stack', 'Verification'].map((item, idx) => (
-                                        <button key={item} class={`flex items-center gap-3 w-full px-3 py-2 text-left rounded-lg text-sm transition-all ${idx === 0 ? 'bg-primary/10 text-primary font-semibold' : 'text-on-surface-variant hover:bg-black/5'}`}>
-                                            <span class="material-symbols-outlined text-[20px]">filter_list</span>
-                                            {item}
-                                        </button>
-                                    ))}
-                                </nav>
-                                <div class="mt-lg pt-md border-t border-black/10">
-                                    <h4 class="text-sm font-semibold text-on-surface mb-3">Asking Price</h4>
-                                    <div class="flex flex-col gap-2">
-                                        {['Under ₹10L', '₹10L - ₹50L', '₹50L+'].map((label, i) => (
-                                            <label key={i} class="flex items-center gap-2 cursor-pointer group">
-                                                <input type="checkbox" defaultChecked={i === 1} class="rounded border-black/20 text-primary focus:ring-primary/20" />
-                                                <span class="text-sm text-on-surface-variant group-hover:text-on-surface">{label}</span>
-                                            </label>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </aside>
-                        <div class="flex-1 flex flex-col gap-md">
-                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md border-b border-black/10 pb-md">
-                                <div>
-                                    <h1 class="text-4xl font-bold text-on-surface tracking-tight">Explore Micro-SaaS</h1>
-                                    <p class="text-lg text-on-surface-variant">Vetted, profitable digital assets ready for acquisition.</p>
-                                </div>
-                                <div class="flex items-center gap-sm">
-                                    <span class="text-sm text-on-surface-variant">124 Businesses</span>
-                                    <select class="bg-white border border-black/10 rounded-lg px-3 py-2 text-sm shadow-sm">
-                                        <option>Recommended</option>
-                                        <option>Highest MRR</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
-                                {listings.map(item => (
-                                    <div key={item.id} onClick={() => item.name === "AI Invoice Pro" && navigate('/listing/ai-invoice-pro')} class="glass-panel rounded-xl overflow-hidden group ambient-glow transition-all duration-300 flex flex-col h-full cursor-pointer">
-                                        <div class="p-md flex flex-col h-full">
-                                            <div class="flex items-center gap-3 mb-4">
-                                                <div class="w-12 h-12 rounded-lg border border-black/5 overflow-hidden shadow-sm">
-                                                    <img src={item.img} class="w-full h-full object-cover" />
-                                                </div>
-                                                <div>
-                                                    <div class="flex items-center gap-1">
-                                                        <h3 class="text-lg font-bold text-on-surface truncate">{item.name}</h3>
-                                                        <span class="material-symbols-outlined text-[16px] text-primary">verified</span>
-                                                    </div>
-                                                    <span class="text-xs text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded-full">{item.type}</span>
-                                                </div>
-                                            </div>
-                                            <div class="grid grid-cols-2 gap-4 mb-6 mt-auto">
-                                                <div><p class="text-xs text-on-surface-variant">MRR</p><p class="font-bold">{item.mrr}</p></div>
-                                                <div><p class="text-xs text-on-surface-variant">ARR</p><p class="font-bold">{item.arr}</p></div>
-                                                <div><p class="text-xs text-on-surface-variant">Profit</p><p class="font-bold">{item.profit}</p></div>
-                                                <div><p class="text-xs text-on-surface-variant">Growth</p><p class="text-green-600 font-bold">+{item.growth}</p></div>
-                                            </div>
-                                            <div class="pt-4 border-t border-black/10 flex justify-between items-center">
-                                                <div><p class="text-xs text-on-surface-variant">Asking Price</p><p class="text-xl text-primary font-bold">{item.price}</p></div>
-                                                <button class="px-4 py-2 bg-white border border-black/10 rounded-lg text-sm hover:bg-black/5 shadow-sm">Details</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </main>
-                    <Footer />
-                </div>
-            );
-        };
-
-        const ListingDetailPage = () => {
-            const navigate = useNavigate();
-            return (
-                <div class="bg-white min-h-screen">
-                    <TopNavBar />
-                    <div class="fixed top-20 left-10 w-[80vw] h-[819px] bg-primary/5 blur-[100px] pointer-events-none -z-10"></div>
-                    <main class="pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full z-10 relative flex flex-col lg:flex-row gap-lg">
-                        <div class="flex-grow flex flex-col gap-lg w-full lg:w-2/3">
-                            <section class="flex flex-col md:flex-row gap-md items-center">
-                                <div class="w-24 h-24 rounded-lg bg-white border border-black/10 overflow-hidden shadow-sm flex-shrink-0">
-                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0tE6WgSgCOnjFX0aZrmp9haQBcwNJ0V2V4gJb_6UmqC91-mWyOaLRZd65W2QSxFugb4VIsWWRuMcWYRcUbIZHgLe-GznKJn8I7OotFg-Ct1-LOlzyQVA5XKqEwPXuyF8CpIxVf8d71moQKwwYhYHKb9nQrN-XZHPrkswTVqWb-ByVCkrBVBd-BF9PDoSHyAQS1436ym5UEijGib-YbRoG8hhA7toZGakHQyb57L5zz3i3UPdT41kPPg" class="w-full h-full object-cover" />
-                                </div>
-                                <div class="flex flex-col">
-                                    <h1 class="text-4xl font-bold text-on-surface">AI Invoice Pro</h1>
-                                    <p class="text-lg text-on-surface-variant">AI invoicing platform for growing businesses</p>
-                                    <div class="flex flex-wrap gap-2 mt-3">
-                                        <span class="flex items-center gap-1 bg-white border border-black/10 rounded-full px-3 py-1 text-xs text-primary font-medium">
-                                            <span class="material-symbols-outlined text-[14px]">verified</span> Revenue Verified
-                                        </span>
-                                        <span class="flex items-center gap-1 bg-white border border-black/10 rounded-full px-3 py-1 text-xs text-primary font-medium">
-                                            <span class="material-symbols-outlined text-[14px]">analytics</span> Analytics Verified
-                                        </span>
-                                    </div>
-                                </div>
-                            </section>
-                            <section class="grid grid-cols-2 md:grid-cols-3 gap-md">
-                                {[
-                                    { label: "MRR", val: "₹6,50,000", hl: true },
-                                    { label: "ARR", val: "₹78,00,000" },
-                                    { label: "Profit/mo", val: "₹4,25,000" },
-                                    { label: "Margin", val: "65%" },
-                                    { label: "Customers", val: "1,240" },
-                                    { label: "Growth", val: "+18%", green: true }
-                                ].map((stat, i) => (
-                                    <div key={i} class={`glass-panel p-md rounded-lg flex flex-col gap-xs relative overflow-hidden ${stat.hl ? 'bg-gradient-to-t from-primary/5 to-transparent' : ''}`}>
-                                        <span class="text-xs text-outline font-medium">{stat.label}</span>
-                                        <span class={`text-2xl font-bold ${stat.green ? 'text-primary' : 'text-on-surface'}`}>{stat.val}</span>
-                                    </div>
-                                ))}
-                            </section>
-                            <section class="glass-panel p-md rounded-lg flex flex-col gap-md">
-                                <div class="flex justify-between items-center">
-                                    <h3 class="text-xl font-bold">Revenue Analytics</h3>
-                                    <div class="flex gap-1 bg-surface-container-low rounded-lg p-1 border border-black/5">
-                                        {['1M', '6M', '1Y', 'ALL'].map(t => (
-                                            <button key={t} class={`text-xs px-3 py-1 rounded transition-all ${t === '1Y' ? 'bg-white shadow-sm border border-black/5 font-bold' : 'text-on-surface-variant hover:text-on-surface'}`}>{t}</button>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div class="h-64 w-full bg-surface-container-low rounded border border-black/5 relative overflow-hidden">
-                                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-white to-primary/5">
-                                        <svg class="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
-                                            <path d="M0 40 L0 35 Q 20 25, 40 30 T 80 10 T 100 5 L 100 40 Z" fill="rgba(225, 29, 72, 0.05)" />
-                                            <path d="M0 35 Q 20 25, 40 30 T 80 10 T 100 5" fill="none" stroke="#e11d48" stroke-width="0.5" />
-                                        </svg>
-                                    </div>
-                                    <div class="absolute inset-0 flex items-center justify-center">
-                                        <span class="text-xs text-outline font-medium tracking-widest uppercase">Growth Trend Visualization</span>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <aside class="w-full lg:w-1/3 flex flex-col gap-md">
-                            <div class="glass-panel p-md rounded-lg flex flex-col gap-md active-glow relative">
-                                <div class="flex flex-col gap-xs">
-                                    <span class="text-xs text-outline uppercase tracking-wider font-bold">Asking Price</span>
-                                    <span class="text-4xl font-bold text-on-surface">₹79,00,000</span>
-                                </div>
-                                <div class="flex flex-col gap-sm mt-4">
-                                    <button class="w-full bg-primary text-on-primary font-bold py-3 rounded-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">Make an Offer</button>
-                                    <button class="w-full border border-black/10 font-bold py-3 rounded-lg hover:bg-black/5 transition-all">Contact Seller</button>
-                                </div>
-                            </div>
-                            <div class="glass-panel p-md rounded-lg flex flex-col gap-md">
-                                <h3 class="text-lg font-bold mb-2">About the Seller</h3>
-                                <div class="flex items-center gap-sm">
-                                    <div class="w-12 h-12 rounded-full overflow-hidden border border-black/10">
-                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOkY9CPM4FSbLeM4QUM6V_Pveop-Qc9LY99Ct8zefei_ws9IPh4OUWLOnx5kAbGgQ-fpOlWyuYE9KkzcqSdxBnjwq8PgUczt690tjAoKiGAKRhhGbYbY86taH4oW92JgFTfQPIXtZMO_s2hpBHnhY9Hh2BrBvaved3wOZnl5EY3b23LSAwNPzyxGpvvHs6l-IPOfHNFUlPmz7PtWnTR6F4KhlpMSWWtD8y6EAo6ihkfkoqHqckZNYNWw" class="w-full h-full object-cover" />
-                                    </div>
-                                    <div class="flex flex-col">
-                                        <span class="font-bold flex items-center gap-1">Alex Morgan <span class="material-symbols-outlined text-[16px] text-primary">verified</span></span>
-                                        <span class="text-xs text-outline">Joined 2021</span>
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-3 gap-sm pt-4 border-t border-black/10">
-                                    <div class="flex flex-col">
-                                        <span class="text-lg font-bold">8</span>
-                                        <span class="text-[10px] text-outline uppercase font-bold">Sold</span>
-                                    </div>
-                                    <div class="flex flex-col">
-                                        <span class="text-lg font-bold">$420K</span>
-                                        <span class="text-[10px] text-outline uppercase font-bold">Volume</span>
-                                    </div>
-                                    <div class="flex flex-col">
-                                        <span class="text-lg font-bold">98%</span>
-                                        <span class="text-[10px] text-outline uppercase font-bold">Rate</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </aside>
-                    </main>
-                    <Footer />
-                </div>
-            );
-        };
-
-        const DashboardPage = () => {
-            const navigate = useNavigate();
-            return (
-                <div class="bg-background min-h-screen">
-                    <TopNavBar />
-                    <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none">
-                        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary blur-[150px] opacity-10"></div>
-                        <div class="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-primary blur-[120px] opacity-5"></div>
+    const Footer = () => (
+        <footer className="bg-surface-container-low py-xl border-t border-black/10 w-full mt-auto">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-md px-gutter max-w-screen-2xl mx-auto">
+                <div className="col-span-2 md:col-span-1 flex flex-col gap-sm">
+                    <div className="flex items-center gap-2 mb-2">
+                        <img className="h-6 w-6 object-contain rounded-sm opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" />
+                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold">MicroVault</span>
                     </div>
-                    <main class="flex-grow pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full flex flex-col gap-lg">
-                        <header>
-                            <h1 class="text-4xl font-bold text-on-surface">Good morning, Alex.</h1>
-                            <p class="text-lg text-on-surface-variant">Here are businesses matching your acquisition goals.</p>
-                        </header>
-                        <section class="grid grid-cols-2 md:grid-cols-4 gap-md">
-                            {[
-                                { icon: "bookmark", label: "Saved", val: "12" },
-                                { icon: "real_estate_agent", label: "Active Offers", val: "3" },
-                                { icon: "chat", label: "Messages", val: "7" },
-                                { icon: "handshake", label: "Active Deals", val: "1", trend: true }
-                            ].map((stat, i) => (
-                                <div key={i} class="glass-panel p-md rounded-xl ambient-glow transition-all relative overflow-hidden">
-                                    <div class="flex flex-col gap-xs z-10 relative">
-                                        <span class="text-sm text-on-surface-variant flex items-center gap-2">
-                                            <span class="material-symbols-outlined text-xl">{stat.icon}</span>
-                                            {stat.label}
-                                        </span>
-                                        <span class="text-3xl font-bold text-on-surface">{stat.val}</span>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">© 2024 MicroVault. Professional asset security.</p>
+                </div>
+                <div className="flex flex-col gap-3">
+                    <span className="font-label-md text-on-surface font-semibold">Company</span>
+                    <a className="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:underline transition-opacity" href="#">About</a>
+                </div>
+                <div className="flex flex-col gap-3">
+                    <span className="font-label-md text-on-surface font-semibold">Marketplace</span>
+                    <Link to="/marketplace" className="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Browse</Link>
+                </div>
+                <div className="flex flex-col gap-3">
+                    <span className="font-label-md text-on-surface font-semibold">Legal</span>
+                    <a className="font-body-md text-body-md text-on-surface-variant hover:text-on-surface" href="#">Privacy</a>
+                </div>
+                <div className="flex flex-col gap-3">
+                    <span className="font-label-md text-on-surface font-semibold">Contact</span>
+                    <a className="font-body-md text-body-md text-on-surface-variant hover:text-on-surface" href="#">Support</a>
+                </div>
+            </div>
+        </footer>
+    );
+
+    // --- Pages ---
+
+    const LandingPage = () => {
+        return (
+            <div className="relative overflow-hidden">
+                <div className="hero-glow"></div>
+                <section className="relative min-h-[870px] flex flex-col justify-center items-center px-gutter py-xl">
+                    <div className="max-w-4xl mx-auto text-center z-10 space-y-lg">
+                        <div className="space-y-sm">
+                            <h1 className="font-display-lg text-display-lg text-on-surface">
+                                Find Your Next <br />
+                                <span className="text-primary">Digital Business</span>
+                            </h1>
+                            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                                Discover verified Micro-SaaS products, AI tools, and profitable online businesses ready for their next owner.
+                            </p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-md justify-center">
+                            <Link to="/marketplace" className="bg-primary text-on-primary font-label-sm font-semibold px-8 py-4 rounded-xl hover:bg-primary/90 transition-colors text-lg shadow-lg shadow-primary/20">Explore Marketplace</Link>
+                            <button className="bg-white border border-outline/20 text-on-surface font-label-sm font-semibold px-8 py-4 rounded-xl hover:bg-surface-container transition-colors text-lg">Sell Your SaaS</button>
+                        </div>
+                        <div className="glass-panel rounded-2xl p-md mt-xl w-full max-w-3xl mx-auto flex flex-col gap-sm">
+                            <div className="relative flex items-center">
+                                <span className="material-symbols-outlined absolute left-4 text-outline">search</span>
+                                <input className="w-full bg-white border border-outline/20 rounded-xl py-3 pl-12 pr-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all font-body-md text-body-md shadow-sm" placeholder="Search businesses, SaaS, AI tools..." type="text" />
+                            </div>
+                            <div className="flex flex-wrap gap-xs justify-center pt-xs">
+                                {['SaaS', 'AI', 'Websites', 'Mobile Apps'].map(tag => (
+                                    <button key={tag} className="px-3 py-1 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-body-sm text-sm border border-outline/10">{tag}</button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section className="px-gutter py-xl max-w-screen-2xl mx-auto space-y-lg relative z-10">
+                    <div className="text-center md:text-left space-y-xs">
+                        <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-md text-on-surface">Featured Opportunities</h2>
+                        <p className="font-body-md text-body-md text-on-surface-variant">Vetted businesses with verified revenue and verified identities.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                        {[
+                            { name: "AI Invoice Pro", type: "AI invoicing platform", mrr: "₹6.5L", price: "₹79L", id: "ai-invoice-pro" },
+                            { name: "SaaSMetrics", type: "Analytics for developers", mrr: "₹2.1L", price: "₹25L", id: "saas-metrics" },
+                            { name: "GhostWriter AI", type: "Content automation", mrr: "₹8.0L", price: "₹1.1Cr", id: "ghostwriter" }
+                        ].map((item, idx) => (
+                            <div key={idx} className="glass-panel rounded-2xl p-md hover:shadow-xl transition-shadow duration-300 flex flex-col gap-md group">
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <h3 className="font-headline-sm text-on-surface">{item.name}</h3>
+                                        <p className="text-sm text-on-surface-variant">{item.type}</p>
                                     </div>
-                                    {stat.trend && (
-                                        <svg class="absolute bottom-0 right-0 w-full h-1/2 opacity-20 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 30">
-                                            <path class="sparkline-fill" d="M0 30 L0 25 L20 15 L40 20 L60 5 L80 10 L100 0 L100 30 Z"></path>
-                                            <path class="sparkline-svg" d="M0 25 L20 15 L40 20 L60 5 L80 10 L100 0"></path>
-                                        </svg>
-                                    )}
+                                    <div className="flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 rounded-full px-2 py-1 text-xs">
+                                        <span className="material-symbols-outlined text-[14px]">verified</span>
+                                        <span>Verified</span>
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-sm">
+                                    <div className="bg-surface-container-lowest p-sm rounded-xl border border-outline/10">
+                                        <p className="text-[10px] uppercase text-outline">MRR</p>
+                                        <p className="font-headline-sm text-on-surface">{item.mrr}</p>
+                                    </div>
+                                    <div className="bg-surface-container-lowest p-sm rounded-xl border border-outline/10">
+                                        <p className="text-[10px] uppercase text-outline">Asking Price</p>
+                                        <p className="font-headline-sm text-primary">{item.price}</p>
+                                    </div>
+                                </div>
+                                <Link to={`/listing/${item.id}`} className="mt-4 flex items-center justify-between w-full p-2 bg-surface-container hover:bg-primary hover:text-on-primary transition-all rounded-lg group-hover:bg-primary-container group-hover:text-white">
+                                    <span className="font-label-sm">View Listing</span>
+                                    <span className="material-symbols-outlined">arrow_forward</span>
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </div>
+        );
+    };
+
+    const MarketplacePage = () => {
+        return (
+            <div className="flex flex-col gap-lg lg:flex-row py-8">
+                <aside className="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-24 h-fit">
+                    <div className="bg-surface-container-lowest border border-black/10 shadow-sm flex flex-col gap-xs p-md rounded-xl">
+                        <div className="mb-md border-b border-black/10 pb-md">
+                            <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">Filters</h2>
+                            <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Narrow your search</p>
+                        </div>
+                        <nav className="flex flex-col gap-1">
+                            {['SaaS Type', 'Revenue Range', 'Profit Margin', 'Tech Stack'].map((filter, idx) => (
+                                <button key={idx} className={`flex items-center gap-3 w-full px-3 py-2 text-left rounded-lg font-label-sm text-label-sm transition-transform ${idx === 0 ? 'bg-primary/10 text-primary font-semibold' : 'text-on-surface-variant hover:bg-black/5'}`}>
+                                    <span className="material-symbols-outlined text-[20px]">filter_list</span>
+                                    {filter}
+                                </button>
+                            ))}
+                        </nav>
+                        <div className="mt-lg pt-md border-t border-black/10">
+                            <h4 className="font-label-sm text-on-surface mb-2 font-semibold">Asking Price</h4>
+                            <div className="flex flex-col gap-2">
+                                {['Under ₹10L', '₹10L - ₹50L', '₹50L+'].map((range, idx) => (
+                                    <label key={idx} className="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" className="form-checkbox rounded text-primary focus:ring-primary/20" defaultChecked={idx === 1} />
+                                        <span className="text-sm text-on-surface-variant group-hover:text-on-surface">{range}</span>
+                                    </label>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div className="flex-1 flex flex-col gap-md">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md border-b border-black/10 pb-md">
+                        <div>
+                            <h1 className="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-on-surface tracking-tight mb-2">Marketplace</h1>
+                            <p className="font-body-lg text-body-lg text-on-surface-variant">Explore 124 curated digital assets.</p>
+                        </div>
+                        <div className="flex items-center gap-sm">
+                            <select className="bg-white border border-black/10 rounded-lg px-3 py-2 font-label-sm text-on-surface outline-none">
+                                <option>Recommended</option>
+                                <option>Newest</option>
+                                <option>Highest MRR</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+                        {[
+                            { name: "AutoMailr", type: "Marketing Tech", mrr: "₹1.2L", price: "₹42L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAaKDn6WEmHb0yzDV2FKvZHhzEA_mqBl0sBuYOyK_5Tvsnsl9G_dQOppGM5QMQe0aQOIypHJ_8Uykmh0JwunbLYl5HNXh5fjJ-SpPFdNb-mLnVuvRqmJwmbQpWsizdj-SbCuzG8m3Myd3rKTQIx3jJfqUy0iIdf5H6iYERlt1QOFExu-FsrfLIMfbW-xCeT6sqhgSL-1zgKSILQD0j4OwOaHdyxVOqaLTp_H14WzjDzRinLtQdcTVrEmQ" },
+                            { name: "API Guard", type: "DevTools", mrr: "₹45k", price: "₹15L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCGV--UsTQ01iliuzyNmXmMWKBLqG1yakX4pgkj9_h2LV0tSk5M-j3TYY_G5n0y1PvyArh9n7mfgRlGH8apU8xdds468BDM1p-x6nu7grHFNG83FGUcMIK064Vhj4gNUuvYafd1c9HowwwG9Qa45rYFgWq_JRWqiLJ3rk2RrN2CKcvu2Be5P0ZnErUw2v38_HVsHaEQ81oBq3apFkDvWQbjprU09SNH6SgiVuPmNs7afRcIn-NFGubd_Q" },
+                            { name: "Visionary.ai", type: "AI App", mrr: "₹2.8L", price: "₹95L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCaq1rcmr14CAfYopCQBg-kF4IaKXVi6CmN_ZC0W7JXMGVepof_CHiA2YPvrtQpG-ajVsqOyWmHzPNxILcTvbTqkEh79978daR8XAFz7eGBNvKbzLOf42uz1mTMpdxi3CGCv-SadqFVxu6HUB33Zia0eKewB88qG-O6m0Ev7i-8DGlOhHFjAQhQr8lUhjfozxoTObKIWrBZoXn9tAp-VGx_85WyC1jTINL8KGHKl1nvKW2Fk7WwR1C1Kg" }
+                        ].map((card, idx) => (
+                            <div key={idx} className="glass-panel rounded-xl overflow-hidden relative group ambient-glow transition-all duration-300 flex flex-col h-full bg-gradient-to-br from-white to-black/5">
+                                <div className="p-md flex flex-col h-full z-10">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="w-12 h-12 rounded-lg bg-surface flex items-center justify-center border border-black/5 overflow-hidden shadow-sm">
+                                            <div className="w-full h-full bg-cover bg-center" style={{backgroundImage: `url(${card.img})`}}></div>
+                                        </div>
+                                        <div>
+                                            <h3 className="font-headline-sm text-on-surface font-semibold truncate max-w-[140px]">{card.name}</h3>
+                                            <span className="inline-block px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-[10px] uppercase font-bold">{card.type}</span>
+                                        </div>
+                                    </div>
+                                    <p className="text-sm text-on-surface-variant line-clamp-2 mb-6">Sustainable recurring revenue with professional hand-over support.</p>
+                                    <div className="grid grid-cols-2 gap-y-4 gap-x-2 mb-6 mt-auto">
+                                        <div>
+                                            <p className="text-xs text-on-surface-variant">MRR</p>
+                                            <p className="font-bold">{card.mrr}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-on-surface-variant">Growth</p>
+                                            <p className="text-green-600 font-bold flex items-center gap-1 text-sm"><span className="material-symbols-outlined text-sm">arrow_upward</span> 14%</p>
+                                        </div>
+                                    </div>
+                                    <div className="pt-4 border-t border-black/10 flex justify-between items-center mt-auto">
+                                        <div>
+                                            <p className="text-xs text-on-surface-variant">Asking Price</p>
+                                            <p className="font-headline-sm text-primary font-bold">{card.price}</p>
+                                        </div>
+                                        <Link to="/listing/ai-invoice-pro" className="px-4 py-2 bg-white hover:bg-black/5 border border-black/10 rounded-lg text-sm font-semibold shadow-sm">View Details</Link>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <div className="flex justify-center items-center gap-2 mt-lg">
+                        <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-black/10 bg-white opacity-50" disabled><span className="material-symbols-outlined">chevron_left</span></button>
+                        <button className="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-semibold">1</button>
+                        <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-black/10 hover:bg-black/5">2</button>
+                        <button className="w-10 h-10 flex items-center justify-center rounded-lg border border-black/10 hover:bg-black/5"><span className="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    const ListingDetailsPage = () => {
+        return (
+            <div className="py-8">
+                <div className="flex flex-col lg:flex-row gap-lg">
+                    <div className="flex-grow flex flex-col gap-lg lg:w-2/3">
+                        <section className="flex flex-col md:flex-row gap-md items-start md:items-center">
+                            <div className="w-24 h-24 rounded-lg bg-white flex items-center justify-center border border-black/10 overflow-hidden shadow-sm">
+                                <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0tE6WgSgCOnjFX0aZrmp9haQBcwNJ0V2V4gJb_6UmqC91-mWyOaLRZd65W2QSxFugb4VIsWWRuMcWYRcUbIZHgLe-GznKJn8I7OotFg-Ct1-LOlzyQVA5XKqEwPXuyF8CpIxVf8d71moQKwwYhYHKb9nQrN-XZHPrkswTVqWb-ByVCkrBVBd-BF9PDoSHyAQS1436ym5UEijGib-YbRoG8hhA7toZGakHQyb57L5zz3i3UPdT41kPPg" alt="Listing" />
+                            </div>
+                            <div className="flex flex-col gap-xs">
+                                <h1 className="font-headline-lg text-headline-lg text-on-surface">AI Invoice Pro</h1>
+                                <p className="font-body-lg text-body-lg text-on-surface-variant">Automated invoicing platform for growing enterprises</p>
+                                <div className="flex flex-wrap gap-xs mt-2">
+                                    {['Revenue Verified', 'Identity Verified', 'Analytics Verified'].map(tag => (
+                                        <span key={tag} className="inline-flex items-center gap-1 bg-surface border border-black/10 rounded-full px-3 py-1 text-[10px] font-bold text-primary uppercase shadow-sm">
+                                            <span className="material-symbols-outlined text-[14px]">verified</span> {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="grid grid-cols-2 md:grid-cols-3 gap-md">
+                            {[
+                                { label: "MRR", value: "₹6,50,000" },
+                                { label: "ARR", value: "₹78,00,000" },
+                                { label: "Profit/mo", value: "₹4,25,000" },
+                                { label: "Margin", value: "65%" },
+                                { label: "Customers", value: "1,240" },
+                                { label: "Growth", value: "+18%", color: "text-primary-container" }
+                            ].map((stat, idx) => (
+                                <div key={idx} className="bg-white p-md rounded-lg border border-black/10 flex flex-col gap-xs">
+                                    <span className="text-[10px] uppercase text-outline font-bold">{stat.label}</span>
+                                    <span className={`text-2xl font-bold ${stat.color || 'text-on-surface'}`}>{stat.value}</span>
                                 </div>
                             ))}
                         </section>
-                        <section class="flex flex-col gap-md">
-                            <h2 class="text-2xl font-bold flex items-center gap-2">
-                                <span class="material-symbols-outlined text-primary">auto_awesome</span>
-                                Recommended for You
-                            </h2>
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
-                                {[
-                                    { name: "DataSync Pro", type: "B2B SaaS • Automation", price: "₹45,00,000", mrr: "₹3,20,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQo9dDXOoBIsO7QDKzWLR1swOocGgy6ylYr_pqhzJNuZaMQjPjK-ozj8Nn0hEqGrgTvUPetNTCWrHQieZhnx-rnjXVPM44i_3YcukOE5UPYfQbsCapIyfRc2Ltw4pmYHXQ3xcwiSnovL0Ts1xUTjbsm_jF_W49FhZD0Qvn-et5zNjwIoXBDZb0f3pYgPpOZ_TT7mpWs8n4eKVB8_ccB_ArpzmqI-DlR-RDAEcaXpI1VaQCA3aJVnUagg" },
-                                    { name: "StoreFront Analytics", type: "Shopify App • Analytics", price: "₹18,50,000", mrr: "₹1,45,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdUQTEOJc4Pj8PclBRKrtwI2rBZs6NRJOS2I1Lh273OQRUXJIIcs2w9MgKagiQ3GyCU7FkT1rfYerO7VxxA9Resdw--7QeiFI8UZQGG8Y16fAdQVUYSQIORB4S_v1Y8DUjsMMcCzCd2-3YiyyzN895PBCEvJuWV2jY9aLAkJhH4YzfTkmVW_YAQj98IIlIvGGAueTRjW2Rqbs9zEevvc4sZ5XPaoJnwPEs9NNliEr-fnlnR5lALoH6zQ" },
-                                    { name: "VaultDocs AI", type: "B2B SaaS • Productivity", price: "₹85,00,000", mrr: "₹6,80,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCT6-nrxZyOMcSW6xdbQggJQNMB9piQ3gRYfrDmps0eKPWK0lj3Asj5CMnorZjAmN926c9Kq2I1pLy3hgN9Ri3umfJ8PUHCgcPYC3B5CzwJB73z64K6pe9Z7IFF781d4PML-IUe-ZcxKHHBBUrMPAG8mj5E1KGCx8F8YyTTgt716Itc8hZBWYEBj5F-aUHMWDCBJ5Plpi9fTW1fJIyDrXfOif88OcWSR_AJ4sKzfr3fVeh6jxEA_V6ETg" }
-                                ].map((biz, i) => (
-                                    <div key={i} class="glass-panel rounded-xl overflow-hidden ambient-glow transition-all cursor-pointer group">
-                                        <div class="h-40 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `url('${biz.img}')` }}></div>
-                                        <div class="p-md flex flex-col gap-sm">
-                                            <div>
-                                                <h3 class="font-bold text-lg">{biz.name}</h3>
-                                                <p class="text-sm text-on-surface-variant">{biz.type}</p>
-                                            </div>
-                                            <div class="mt-2 pt-2 border-t border-surface-variant flex justify-between">
-                                                <div class="flex flex-col"><span class="text-[10px] text-outline uppercase font-bold">Asking</span><span class="font-bold">{biz.price}</span></div>
-                                                <div class="flex flex-col items-end"><span class="text-[10px] text-outline uppercase font-bold">MRR</span><span class="text-primary font-bold">{biz.mrr}</span></div>
-                                            </div>
+
+                        <section className="bg-white p-md rounded-lg border border-black/10 flex flex-col gap-md">
+                            <div className="flex justify-between items-center">
+                                <h3 className="font-headline-sm text-on-surface">Revenue Analytics</h3>
+                                <div className="flex gap-1 bg-surface rounded-lg p-1">
+                                    {['1M', '6M', '1Y', 'ALL'].map(t => (
+                                        <button key={t} className={`px-3 py-1 text-xs rounded ${t === '1Y' ? 'bg-white shadow-sm font-bold' : 'text-on-surface-variant'}`}>{t}</button>
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="h-64 w-full bg-surface-container-low rounded border border-black/5 flex items-center justify-center overflow-hidden">
+                                <div className="text-center p-8 opacity-40">
+                                    <span className="material-symbols-outlined text-6xl">show_chart</span>
+                                    <p className="mt-2 font-semibold">Growth visualization would be rendered here</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside className="w-full lg:w-1/3 flex flex-col gap-md">
+                        <div className="bg-white p-md rounded-lg border border-black/10 flex flex-col gap-md shadow-lg border-primary/10">
+                            <div className="flex flex-col gap-xs">
+                                <span className="text-[10px] uppercase text-outline tracking-wider font-bold">Asking Price</span>
+                                <span className="text-4xl font-bold text-on-surface">₹79,00,000</span>
+                            </div>
+                            <div className="flex flex-col gap-sm mt-4">
+                                <button className="w-full bg-primary text-on-primary font-semibold py-3 rounded-lg hover:bg-primary/90 transition-colors shadow-md">Make an Offer</button>
+                                <button className="w-full bg-transparent text-on-surface border border-black/10 font-semibold py-3 rounded-lg hover:bg-black/5 transition-colors">Contact Seller</button>
+                            </div>
+                        </div>
+
+                        <div className="bg-white p-md rounded-lg border border-black/10 flex flex-col gap-md">
+                            <h3 className="font-headline-sm text-on-surface">About the Seller</h3>
+                            <div className="flex items-center gap-sm">
+                                <div className="w-12 h-12 rounded-full bg-surface overflow-hidden border border-black/10">
+                                    <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOkY9CPM4FSbLeM4QUM6V_Pveop-Qc9LY99Ct8zefei_ws9IPh4OUWLOnx5kAbGgQ-fpOlWyuYE9KkzcqSdxBnjwq8PgUczt690tjAoKiGAKRhhGbYbY86taH4oW92JgFTfQPIXtZMO_s2hpBHnhY9Hh2BrBvaved3wOZnl5EY3b23LSAwNPzyxGpvvHs6l-IPOfHNFUlPmz7PtWnTR6F4KhlpMSWWtD8y6EAo6ihkfkoqHqckZNYNWw" alt="Seller" />
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="font-bold text-on-surface flex items-center gap-1">Mohamed <span className="material-symbols-outlined text-[16px] text-primary">verified</span></span>
+                                    <span className="text-xs text-outline">Active Seller since 2021</span>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-3 gap-sm pt-4 border-t border-black/10 text-center">
+                                <div><p className="font-bold text-lg">8</p><p className="text-[10px] text-outline uppercase font-bold">Sold</p></div>
+                                <div><p className="font-bold text-lg">98%</p><p className="text-[10px] text-outline uppercase font-bold">Reply</p></div>
+                                <div><p className="font-bold text-lg">4.9</p><p className="text-[10px] text-outline uppercase font-bold">Rating</p></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        );
+    };
+
+    const DashboardPage = () => {
+        return (
+            <div className="py-8 flex flex-col gap-lg">
+                <header>
+                    <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-md text-on-surface">Good morning, Mohamed.</h1>
+                    <p className="text-on-surface-variant">Here are businesses matching your acquisition criteria.</p>
+                </header>
+
+                <section className="grid grid-cols-2 md:grid-cols-4 gap-md">
+                    {[
+                        { label: "Saved", value: "12", icon: "bookmark" },
+                        { label: "Active Offers", value: "3", icon: "real_estate_agent" },
+                        { label: "Messages", value: "7", icon: "chat" },
+                        { label: "Active Deals", value: "1", icon: "handshake", spark: true }
+                    ].map((stat, idx) => (
+                        <div key={idx} className="bg-white p-md rounded-xl relative overflow-hidden border border-black/5 shadow-sm group hover:border-primary/30 transition-all">
+                            <div className="flex flex-col gap-xs relative z-10">
+                                <span className="text-xs text-on-surface-variant flex items-center gap-2 font-bold uppercase">
+                                    <span className="material-symbols-outlined text-lg">{stat.icon}</span>
+                                    {stat.label}
+                                </span>
+                                <span className="text-4xl font-bold text-on-surface">{stat.value}</span>
+                            </div>
+                            {stat.spark && (
+                                <svg className="absolute bottom-0 right-0 w-full h-1/2 opacity-20 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 30">
+                                    <path className="sparkline-fill" d="M0 30 L0 25 L20 15 L40 20 L60 5 L80 10 L100 0 L100 30 Z"></path>
+                                    <path className="sparkline-svg" d="M0 25 L20 15 L40 20 L60 5 L80 10 L100 0"></path>
+                                </svg>
+                            )}
+                        </div>
+                    ))}
+                </section>
+
+                <section className="flex flex-col gap-md">
+                    <h2 className="font-headline-sm text-on-surface flex items-center gap-2">
+                        <span className="material-symbols-outlined text-primary">auto_awesome</span>
+                        Recommended for You
+                    </h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                        {[
+                            { name: "DataSync Pro", type: "B2B SaaS • Automation", price: "₹45,00,000", mrr: "₹3,20,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQo9dDXOoBIsO7QDKzWLR1swOocGgy6ylYr_pqhzJNuZaMQjPjK-ozj8Nn0hEqGrgTvUPetNTCWrHQieZhnx-rnjXVPM44i_3YcukOE5UPYfQbsCapIyfRc2Ltw4pmYHXQ3xcwiSnovL0Ts1xUTjbsm_jF_W49FhZD0Qvn-et5zNjwIoXBDZb0f3pYgPpOZ_TT7mpWs8n4eKVB8_ccB_ArpzmqI-DlR-RDAEcaXpI1VaQCA3aJVnUagg" },
+                            { name: "StoreFront Analytics", type: "Shopify App • Analytics", price: "₹18,50,000", mrr: "₹1,45,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdUQTEOJc4Pj8PclBRKrtwI2rBZs6NRJOS2I1Lh273OQRUXJIIcs2w9MgKagiQ3GyCU7FkT1rfYerO7VxxA9Resdw--7QeiFI8UZQGG8Y16fAdQVUYSQIORB4S_v1Y8DUjsMMcCzCd2-3YiyyzN895PBCEvJuWV2jY9aLAkJhH4YzfTkmVW_YAQj98IIlIvGGAueTRjW2Rqbs9zEevvc4sZ5XPaoJnwPEs9NNliEr-fnlnR5lALoH6zQ" },
+                            { name: "VaultDocs AI", type: "B2B SaaS • Productivity", price: "₹85,00,000", mrr: "₹6,80,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCT6-nrxZyOMcSW6xdbQggJQNMB9piQ3gRYfrDmps0eKPWK0lj3Asj5CMnorZjAmN926c9Kq2I1pLy3hgN9Ri3umfJ8PUHCgcPYC3B5CzwJB73z64K6pe9Z7IFF781d4PML-IUe-ZcxKHHBBUrMPAG8mj5E1KGCx8F8YyTTgt716Itc8hZBWYEBj5F-aUHMWDCBJ5Plpi9fTW1fJIyDrXfOif88OcWSR_AJ4sKzfr3fVeh6jxEA_V6ETg" }
+                        ].map((listing, idx) => (
+                            <Link to="/listing/ai-invoice-pro" key={idx} className="bg-white rounded-xl overflow-hidden border border-black/5 flex flex-col group hover:shadow-lg transition-all">
+                                <div className="h-40 relative bg-surface-container-high border-b border-surface-variant overflow-hidden">
+                                    <div className="bg-cover bg-center w-full h-full opacity-80 group-hover:opacity-100 transition-transform duration-500 group-hover:scale-105" style={{backgroundImage: `url(${listing.img})`}}></div>
+                                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-black/5 flex items-center gap-1">
+                                        <span className="material-symbols-outlined text-[14px] text-primary">verified</span>
+                                        <span className="text-[10px] font-bold uppercase">Verified</span>
+                                    </div>
+                                </div>
+                                <div className="p-md flex flex-col gap-sm flex-grow">
+                                    <div>
+                                        <h3 className="font-bold text-on-surface">{listing.name}</h3>
+                                        <p className="text-xs text-on-surface-variant">{listing.type}</p>
+                                    </div>
+                                    <div className="mt-auto pt-sm border-t border-black/5 flex justify-between items-end">
+                                        <div>
+                                            <p className="text-[10px] uppercase text-on-surface-variant font-bold">Asking Price</p>
+                                            <p className="font-bold text-on-surface">{listing.price}</p>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-[10px] uppercase text-on-surface-variant font-bold">MRR</p>
+                                            <p className="font-bold text-primary">{listing.mrr}</p>
                                         </div>
                                     </div>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="flex flex-col gap-md">
+                    <h2 className="font-headline-sm text-on-surface flex items-center gap-2">
+                        <span className="material-symbols-outlined text-primary">assignment</span>
+                        Your Offers
+                    </h2>
+                    <div className="bg-white rounded-xl overflow-hidden border border-black/10 overflow-x-auto shadow-sm">
+                        <table className="w-full text-left border-collapse">
+                            <thead>
+                                <tr className="border-b border-black/10 bg-surface">
+                                    <th className="p-md text-xs font-bold uppercase text-on-surface-variant">Business</th>
+                                    <th className="p-md text-xs font-bold uppercase text-on-surface-variant">Offer Amount</th>
+                                    <th className="p-md text-xs font-bold uppercase text-on-surface-variant">Status</th>
+                                    <th className="p-md text-xs font-bold uppercase text-on-surface-variant text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-black/5">
+                                {[
+                                    { name: "MailFlow AI", type: "Marketing", amount: "₹12,00,000", status: "Counter Offer", statusColor: "bg-tertiary/10 text-tertiary" },
+                                    { name: "FormBuilder Plus", type: "DevTools", amount: "₹5,50,000", status: "Accepted", statusColor: "bg-green-100 text-green-700" },
+                                    { name: "DevHost", type: "Infrastructure", amount: "₹22,00,000", status: "Pending", statusColor: "bg-gray-100 text-gray-500" }
+                                ].map((row, idx) => (
+                                    <tr key={idx} className="hover:bg-black/5 transition-colors">
+                                        <td className="p-md">
+                                            <div className="flex flex-col">
+                                                <span className="font-bold text-on-surface">{row.name}</span>
+                                                <span className="text-xs text-on-surface-variant">{row.type}</span>
+                                            </div>
+                                        </td>
+                                        <td className="p-md font-semibold">{row.amount}</td>
+                                        <td className="p-md">
+                                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${row.statusColor}`}>
+                                                {row.status}
+                                            </span>
+                                        </td>
+                                        <td className="p-md text-right">
+                                            <button className="text-primary hover:underline text-xs font-bold uppercase">View Deal</button>
+                                        </td>
+                                    </tr>
                                 ))}
-                            </div>
-                        </section>
-                        <section class="flex flex-col gap-md mb-xl">
-                            <h2 class="text-2xl font-bold flex items-center gap-2">
-                                <span class="material-symbols-outlined text-primary">assignment</span>
-                                Your Offers
-                            </h2>
-                            <div class="glass-panel rounded-xl overflow-hidden overflow-x-auto">
-                                <table class="w-full text-left">
-                                    <thead class="bg-surface-container/50 border-b border-surface-variant">
-                                        <tr>
-                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Business</th>
-                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Offer (₹)</th>
-                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Status</th>
-                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Updated</th>
-                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase text-right">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-surface-variant">
-                                        {[
-                                            { biz: "MailFlow AI", cat: "Email Marketing", amt: "₹12,00,000", status: "Counter Offer", color: "tertiary", time: "2h ago" },
-                                            { biz: "FormBuilder Plus", cat: "Dev Tools", amt: "₹5,50,000", status: "Accepted", color: "primary", time: "1d ago" }
-                                        ].map((offer, i) => (
-                                            <tr key={i} class="hover:bg-surface-variant/30 transition-colors">
-                                                <td class="p-md">
-                                                    <div class="flex flex-col">
-                                                        <span class="font-bold">{offer.biz}</span>
-                                                        <span class="text-xs text-on-surface-variant">{offer.cat}</span>
-                                                    </div>
-                                                </td>
-                                                <td class="p-md font-bold">{offer.amt}</td>
-                                                <td class="p-md">
-                                                    <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${offer.color === 'primary' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-tertiary-container/20 text-tertiary border-tertiary/20'}`}>
-                                                        <span class={`w-1.5 h-1.5 rounded-full ${offer.color === 'primary' ? 'bg-primary' : 'bg-tertiary'}`}></span>
-                                                        {offer.status}
-                                                    </span>
-                                                </td>
-                                                <td class="p-md text-sm text-on-surface-variant">{offer.time}</td>
-                                                <td class="p-md text-right">
-                                                    <button class="text-primary font-bold hover:underline">View Deal</button>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </section>
-                    </main>
-                    <Footer />
-                </div>
-            );
-        };
-
-        const App = () => {
-            const { pathname } = useLocation();
-            
-            useEffect(() => {
-                window.scrollTo(0, 0);
-            }, [pathname]);
-
-            return (
-                <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/marketplace" element={<MarketplacePage />} />
-                    <Route path="/listing/ai-invoice-pro" element={<ListingDetailPage />} />
-                    <Route path="/dashboard" element={<DashboardPage />} />
-                </Routes>
-            );
-        };
-
-        const container = document.getElementById('root');
-        const root = createRoot(container);
-        root.render(
-            <MemoryRouter>
-                <App />
-            </MemoryRouter>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
         );
-    </script>
+    };
+
+    // --- Main App ---
+
+    const App = () => {
+        const { pathname } = useLocation();
+        
+        useEffect(() => {
+            window.scrollTo(0, 0);
+        }, [pathname]);
+
+        return (
+            <div className="min-h-screen flex flex-col">
+                <Navbar />
+                <main className="flex-grow pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full relative z-10">
+                    <Routes>
+                        <Route path="/" element={<LandingPage />} />
+                        <Route path="/marketplace" element={<MarketplacePage />} />
+                        <Route path="/listing/:id" element={<ListingDetailsPage />} />
+                        <Route path="/dashboard" element={<DashboardPage />} />
+                    </Routes>
+                </main>
+                <Footer />
+                
+                {/* Global Ambient Background */}
+                <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+                    <div className="absolute -top-[30%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-primary/5 blur-[120px] opacity-40 mix-blend-multiply"></div>
+                    <div className="absolute top-[40%] -right-[20%] w-[60vw] h-[60vw] rounded-full bg-secondary-container/20 blur-[140px] opacity-30 mix-blend-multiply"></div>
+                </div>
+            </div>
+        );
+    };
+
+    const rootElement = document.getElementById('root');
+    const root = createRoot(rootElement);
+    root.render(
+        <MemoryRouter>
+            <App />
+        </MemoryRouter>
+    );
+</script>
+
 </body>
 </html>
