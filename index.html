@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>MicroVault - Premier SaaS Marketplace</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Library Loading -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f9f9f9",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#dadada",
+                    "outline-variant": "#e5bdbe",
+                    "on-tertiary-fixed-variant": "#3e4755",
+                    "secondary-container": "#d9dff5",
+                    "on-surface": "#1a1c1c",
+                    "inverse-surface": "#2f3131",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#5c3f40",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#ffb3b6",
+                    "surface-tint": "#be0037",
+                    "tertiary-fixed-dim": "#bdc7d8",
+                    "surface": "#ffffff",
+                    "surface-variant": "#e2e2e2",
+                    "tertiary-fixed": "#d9e3f4",
+                    "on-secondary-container": "#5c6274",
+                    "on-primary-container": "#fffaf9",
+                    "surface-container": "#eeeeee",
+                    "primary-container": "#e11d48",
+                    "on-tertiary-container": "#fcfbff",
+                    "surface-container-highest": "#e2e2e2",
+                    "background": "#ffffff",
+                    "secondary-fixed": "#dce2f7",
+                    "tertiary-container": "#6b7584",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#141b2b",
+                    "on-secondary-fixed-variant": "#404758",
+                    "inverse-on-surface": "#f0f1f1",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-container-low": "#f3f3f4",
+                    "primary": "#e11d48",
+                    "tertiary": "#525c6a",
+                    "on-tertiary-fixed": "#121c28",
+                    "on-background": "#1a1c1c",
+                    "outline": "#906f70",
+                    "primary-fixed": "#ffdada",
+                    "primary-fixed-dim": "#ffb3b6",
+                    "on-primary-fixed-variant": "#920028",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#575e70",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#40000c",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "geist": ["Geist"]
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background-color: theme('colors.surface');
+            border: 1px solid theme('colors.surface-variant');
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .ambient-glow:hover {
+            box-shadow: 0 10px 40px -10px rgba(225, 29, 72, 0.15);
+            border-color: rgba(225, 29, 72, 0.3);
+        }
+        .sparkline-svg { stroke: theme('colors.primary'); stroke-width: 2; fill: none; }
+        .sparkline-fill { fill: theme('colors.primary'); opacity: 0.1; stroke: none; }
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(225, 29, 72, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .active-glow {
+            box-shadow: 0px 10px 40px rgba(225, 29, 72, 0.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.02); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden custom-scrollbar">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Shared Components ---
+
+        const TopNavBar = () => {
+            const navigate = useNavigate();
+            return (
+                <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-surface-variant shadow-sm transition-all duration-300 ease-in-out">
+                    <div class="flex justify-between items-center h-16 px-gutter max-w-screen-2xl mx-auto">
+                        <div class="flex items-center gap-sm">
+                            <Link to="/" class="flex items-center gap-sm">
+                                <img alt="MicroVault" class="h-8 w-8 rounded-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" />
+                                <span class="font-headline-md text-[24px] font-bold text-on-surface tracking-tight">MicroVault</span>
+                            </Link>
+                        </div>
+                        <div class="hidden md:flex items-center gap-md">
+                            <Link to="/marketplace" class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT">Marketplace</Link>
+                            <Link to="/marketplace" class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT">Categories</Link>
+                            <a class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT" href="#">How It Works</a>
+                            <a class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-3 py-2 rounded-DEFAULT" href="#">Resources</a>
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <button onClick={() => navigate('/dashboard')} class="text-on-surface hover:text-primary transition-colors hover:bg-surface-variant/50 px-4 py-2 rounded-DEFAULT border border-surface-variant">Alex Dashboard</button>
+                            <button class="bg-primary text-on-primary font-semibold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">Sell Your SaaS</button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer class="w-full py-xl bg-surface-container border-t border-surface-variant">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-md px-gutter max-w-screen-2xl mx-auto">
+                    <div class="col-span-2 md:col-span-1 flex flex-col gap-sm">
+                        <div class="flex items-center gap-2 mb-4">
+                            <img alt="MicroVault Logo" class="h-6 w-6 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-I6BPQkFtwCjVR2hju1uMcqXRkP-MX5xsmRCQ1h8pUaAVMtsUWnjkrytszqCsHMGynTiMcA9XLg8lDUGy9WfYToUAm_OusdbUaz-zcatk_gbLMiGBjHwL-LZF2p2K8YrcvLL7ZuJCzVjzs8B9lZGotzijcbIIEK0CYNNPpbUl3Y-0f87Pzv0x7lMArxmh1cM5Jq8PMWx-kokVKvQYR_vg7u0TknszeGYBXkI-P8BJauzR8EROMHlsqw" />
+                            <span class="font-headline-sm text-lg font-bold text-on-surface">MicroVault</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant max-w-[200px]">High-end micro-asset security and marketplace.</p>
+                    </div>
+                    <div class="flex flex-col gap-sm">
+                        <span class="font-semibold text-on-surface mb-2">Company</span>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+                    </div>
+                    <div class="flex flex-col gap-sm">
+                        <span class="font-semibold text-on-surface mb-2">Marketplace</span>
+                        <Link to="/marketplace" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Browse Listings</Link>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sell Asset</a>
+                    </div>
+                    <div class="flex flex-col gap-sm">
+                        <span class="font-semibold text-on-surface mb-2">Resources</span>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Blog</a>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Guides</a>
+                    </div>
+                    <div class="flex flex-col gap-sm">
+                        <span class="font-semibold text-on-surface mb-2">Legal</span>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+                        <a class="text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // --- Screens ---
+
+        const HomePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div class="bg-background min-h-screen">
+                    <TopNavBar />
+                    <main class="pt-[64px] relative overflow-hidden">
+                        <section class="relative min-h-[819px] flex flex-col justify-center items-center px-gutter py-xl">
+                            <div class="hero-glow"></div>
+                            <div class="max-w-4xl mx-auto text-center z-10 space-y-lg">
+                                <div class="space-y-sm">
+                                    <h1 class="text-5xl md:text-7xl font-bold font-geist text-on-surface leading-tight">
+                                        Find Your Next <br/>
+                                        <span class="text-primary">Digital Business</span>
+                                    </h1>
+                                    <p class="text-lg text-on-surface-variant max-w-2xl mx-auto">
+                                        Discover verified Micro-SaaS products, AI tools, websites and profitable online businesses ready for their next owner.
+                                    </p>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-md justify-center">
+                                    <button onClick={() => navigate('/marketplace')} class="bg-primary text-on-primary font-semibold px-8 py-4 rounded-xl hover:bg-primary/90 transition-all text-lg shadow-lg shadow-primary/20">Explore Marketplace</button>
+                                    <button class="bg-white border border-outline/20 text-on-surface font-semibold px-8 py-4 rounded-xl hover:bg-surface-container transition-colors text-lg">Sell Your SaaS</button>
+                                </div>
+                                <div class="glass-panel rounded-2xl p-md mt-xl w-full max-w-3xl mx-auto flex flex-col gap-sm">
+                                    <div class="relative flex items-center">
+                                        <span class="material-symbols-outlined absolute left-4 text-outline">search</span>
+                                        <input class="w-full bg-white border border-outline/20 rounded-xl py-3 pl-12 pr-4 text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" placeholder="Search businesses, SaaS, AI tools..." />
+                                    </div>
+                                    <div class="flex flex-wrap gap-xs justify-center pt-xs">
+                                        {['SaaS', 'AI', 'Websites', 'Mobile Apps'].map(cat => (
+                                            <button key={cat} class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors text-xs border border-outline/10">{cat}</button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="px-gutter py-xl max-w-screen-2xl mx-auto space-y-lg relative z-10">
+                            <div class="text-center md:text-left">
+                                <h2 class="text-3xl font-bold text-on-surface">Businesses Worth Exploring</h2>
+                                <p class="text-on-surface-variant">Discover digital businesses with real revenue and potential.</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                                {[
+                                    { name: "AI Invoice Pro", desc: "AI invoicing platform", mrr: "₹6,50,000", profit: "₹4,25,000", price: "₹79,00,000", path: "/listing/ai-invoice-pro" },
+                                    { name: "SaaSMetrics", desc: "Analytics for developers", mrr: "₹2,10,000", profit: "₹1,50,000", price: "₹25,00,000" },
+                                    { name: "GhostWriter AI", desc: "Content automation", mrr: "₹8,00,000", profit: "₹6,00,000", price: "₹1,10,00,000" }
+                                ].map((biz, i) => (
+                                    <div key={i} onClick={() => biz.path && navigate(biz.path)} class="glass-panel rounded-2xl p-md hover:shadow-xl transition-all duration-300 flex flex-col gap-md relative overflow-hidden group cursor-pointer">
+                                        <div class="flex justify-between items-start z-10">
+                                            <div>
+                                                <h3 class="text-xl font-bold text-on-surface">{biz.name}</h3>
+                                                <p class="text-sm text-on-surface-variant mt-1">{biz.desc}</p>
+                                            </div>
+                                            <div class="flex items-center gap-1 bg-green-50 text-green-700 border border-green-200 rounded-full px-2 py-1 text-xs">
+                                                <span class="material-symbols-outlined text-[14px]">verified</span>
+                                                <span>Revenue Verified</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-sm z-10">
+                                            <div class="bg-surface-container-lowest p-sm rounded-xl border border-outline/10 shadow-sm">
+                                                <p class="text-xs text-outline mb-1">MRR</p>
+                                                <p class="text-lg font-bold text-on-surface">{biz.mrr}</p>
+                                            </div>
+                                            <div class="bg-surface-container-lowest p-sm rounded-xl border border-outline/10 shadow-sm">
+                                                <p class="text-xs text-outline mb-1">Profit</p>
+                                                <p class="text-lg font-bold text-on-surface">{biz.profit}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-end mt-auto pt-sm border-t border-outline/10 z-10">
+                                            <div>
+                                                <p class="text-xs text-outline">Asking Price</p>
+                                                <p class="text-2xl text-primary font-bold mt-1">{biz.price}</p>
+                                            </div>
+                                            <button class="bg-surface-container group-hover:bg-primary group-hover:text-on-primary text-on-surface p-2 rounded-xl transition-colors">
+                                                <span class="material-symbols-outlined">arrow_forward</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const MarketplacePage = () => {
+            const navigate = useNavigate();
+            const listings = [
+                { id: 1, name: "AutoMailr", type: "Marketing Tech", mrr: "₹1.2L", arr: "₹14.4L", profit: "82%", growth: "14%", price: "₹42L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAaKDn6WEmHb0yzDV2FKvZHhzEA_mqBl0sBuYOyK_5Tvsnsl9G_dQOppGM5QMQe0aQOIypHJ_8Uykmh0JwunbLYl5HNXh5fjJ-SpPFdNb-mLnVuvRqmJwmbQpWsizdj-SbCuzG8m3Myd3rKTQIx3jJfqUy0iIdf5H6iYERlt1QOFExu-FsrfLIMfbW-xCeT6sqhgSL-1zgKSILQD0j4OwOaHdyxVOqaLTp_H14WzjDzRinLtQdcTVrEmQ" },
+                { id: 2, name: "API Guard", type: "DevTools", mrr: "₹45k", arr: "₹5.4L", profit: "91%", growth: "8%", price: "₹15L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCGV--UsTQ01iliuzyNmXmMWKBLqG1yakX4pgkj9_h2LV0tSk5M-j3TYY_G5n0y1PvyArh9n7mfgRlGH8apU8xdds468BDM1p-x6nu7grHFNG83FGUcMIK064Vhj4gNUuvYafd1c9HowwwG9Qa45rYFgWq_JRWqiLJ3rk2RrN2CKcvu2Be5P0ZnErUw2v38_HVsHaEQ81oBq3apFkDvWQbjprU09SNH6SgiVuPmNs7afRcIn-NFGubd_Q" },
+                { id: 3, name: "Visionary.ai", type: "AI App", mrr: "₹2.8L", arr: "₹33.6L", profit: "65%", growth: "22%", price: "₹95L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCaq1rcmr14CAfYopCQBg-kF4IaKXVi6CmN_ZC0W7JXMGVepof_CHiA2YPvrtQpG-ajVsqOyWmHzPNxILcTvbTqkEh79978daR8XAFz7eGBNvKbzLOf42uz1mTMpdxi3CGCv-SadqFVxu6HUB33Zia0eKewB88qG-O6m0Ev7i-8DGlOhHFjAQhQr8lUhjfozxoTObKIWrBZoXn9tAp-VGx_85WyC1jTINL8KGHKl1nvKW2Fk7WwR1C1Kg" },
+                { id: 4, name: "AI Invoice Pro", type: "FinTech", mrr: "₹6.5L", arr: "₹78L", profit: "65%", growth: "18%", price: "₹79L", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB0tE6WgSgCOnjFX0aZrmp9haQBcwNJ0V2V4gJb_6UmqC91-mWyOaLRZd65W2QSxFugb4VIsWWRuMcWYRcUbIZHgLe-GznKJn8I7OotFg-Ct1-LOlzyQVA5XKqEwPXuyF8CpIxVf8d71moQKwwYhYHKb9nQrN-XZHPrkswTVqWb-ByVCkrBVBd-BF9PDoSHyAQS1436ym5UEijGib-YbRoG8hhA7toZGakHQyb57L5zz3i3UPdT41kPPg" }
+            ];
+
+            return (
+                <div class="bg-background min-h-screen">
+                    <TopNavBar />
+                    <main class="pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full flex flex-col gap-lg lg:flex-row">
+                        <aside class="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-24 h-fit">
+                            <div class="bg-white border border-black/10 shadow-sm flex flex-col gap-xs p-md rounded-xl">
+                                <div class="mb-md border-b border-black/10 pb-md">
+                                    <h2 class="text-xl font-bold text-on-surface">Filters</h2>
+                                    <p class="text-sm text-on-surface-variant">Narrow your search</p>
+                                </div>
+                                <nav class="flex flex-col gap-2">
+                                    {['SaaS Type', 'Revenue Range', 'Profit Margin', 'Tech Stack', 'Verification'].map((item, idx) => (
+                                        <button key={item} class={`flex items-center gap-3 w-full px-3 py-2 text-left rounded-lg text-sm transition-all ${idx === 0 ? 'bg-primary/10 text-primary font-semibold' : 'text-on-surface-variant hover:bg-black/5'}`}>
+                                            <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                                            {item}
+                                        </button>
+                                    ))}
+                                </nav>
+                                <div class="mt-lg pt-md border-t border-black/10">
+                                    <h4 class="text-sm font-semibold text-on-surface mb-3">Asking Price</h4>
+                                    <div class="flex flex-col gap-2">
+                                        {['Under ₹10L', '₹10L - ₹50L', '₹50L+'].map((label, i) => (
+                                            <label key={i} class="flex items-center gap-2 cursor-pointer group">
+                                                <input type="checkbox" defaultChecked={i === 1} class="rounded border-black/20 text-primary focus:ring-primary/20" />
+                                                <span class="text-sm text-on-surface-variant group-hover:text-on-surface">{label}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                        <div class="flex-1 flex flex-col gap-md">
+                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md border-b border-black/10 pb-md">
+                                <div>
+                                    <h1 class="text-4xl font-bold text-on-surface tracking-tight">Explore Micro-SaaS</h1>
+                                    <p class="text-lg text-on-surface-variant">Vetted, profitable digital assets ready for acquisition.</p>
+                                </div>
+                                <div class="flex items-center gap-sm">
+                                    <span class="text-sm text-on-surface-variant">124 Businesses</span>
+                                    <select class="bg-white border border-black/10 rounded-lg px-3 py-2 text-sm shadow-sm">
+                                        <option>Recommended</option>
+                                        <option>Highest MRR</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+                                {listings.map(item => (
+                                    <div key={item.id} onClick={() => item.name === "AI Invoice Pro" && navigate('/listing/ai-invoice-pro')} class="glass-panel rounded-xl overflow-hidden group ambient-glow transition-all duration-300 flex flex-col h-full cursor-pointer">
+                                        <div class="p-md flex flex-col h-full">
+                                            <div class="flex items-center gap-3 mb-4">
+                                                <div class="w-12 h-12 rounded-lg border border-black/5 overflow-hidden shadow-sm">
+                                                    <img src={item.img} class="w-full h-full object-cover" />
+                                                </div>
+                                                <div>
+                                                    <div class="flex items-center gap-1">
+                                                        <h3 class="text-lg font-bold text-on-surface truncate">{item.name}</h3>
+                                                        <span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                                                    </div>
+                                                    <span class="text-xs text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded-full">{item.type}</span>
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 mb-6 mt-auto">
+                                                <div><p class="text-xs text-on-surface-variant">MRR</p><p class="font-bold">{item.mrr}</p></div>
+                                                <div><p class="text-xs text-on-surface-variant">ARR</p><p class="font-bold">{item.arr}</p></div>
+                                                <div><p class="text-xs text-on-surface-variant">Profit</p><p class="font-bold">{item.profit}</p></div>
+                                                <div><p class="text-xs text-on-surface-variant">Growth</p><p class="text-green-600 font-bold">+{item.growth}</p></div>
+                                            </div>
+                                            <div class="pt-4 border-t border-black/10 flex justify-between items-center">
+                                                <div><p class="text-xs text-on-surface-variant">Asking Price</p><p class="text-xl text-primary font-bold">{item.price}</p></div>
+                                                <button class="px-4 py-2 bg-white border border-black/10 rounded-lg text-sm hover:bg-black/5 shadow-sm">Details</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const ListingDetailPage = () => {
+            const navigate = useNavigate();
+            return (
+                <div class="bg-white min-h-screen">
+                    <TopNavBar />
+                    <div class="fixed top-20 left-10 w-[80vw] h-[819px] bg-primary/5 blur-[100px] pointer-events-none -z-10"></div>
+                    <main class="pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full z-10 relative flex flex-col lg:flex-row gap-lg">
+                        <div class="flex-grow flex flex-col gap-lg w-full lg:w-2/3">
+                            <section class="flex flex-col md:flex-row gap-md items-center">
+                                <div class="w-24 h-24 rounded-lg bg-white border border-black/10 overflow-hidden shadow-sm flex-shrink-0">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0tE6WgSgCOnjFX0aZrmp9haQBcwNJ0V2V4gJb_6UmqC91-mWyOaLRZd65W2QSxFugb4VIsWWRuMcWYRcUbIZHgLe-GznKJn8I7OotFg-Ct1-LOlzyQVA5XKqEwPXuyF8CpIxVf8d71moQKwwYhYHKb9nQrN-XZHPrkswTVqWb-ByVCkrBVBd-BF9PDoSHyAQS1436ym5UEijGib-YbRoG8hhA7toZGakHQyb57L5zz3i3UPdT41kPPg" class="w-full h-full object-cover" />
+                                </div>
+                                <div class="flex flex-col">
+                                    <h1 class="text-4xl font-bold text-on-surface">AI Invoice Pro</h1>
+                                    <p class="text-lg text-on-surface-variant">AI invoicing platform for growing businesses</p>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <span class="flex items-center gap-1 bg-white border border-black/10 rounded-full px-3 py-1 text-xs text-primary font-medium">
+                                            <span class="material-symbols-outlined text-[14px]">verified</span> Revenue Verified
+                                        </span>
+                                        <span class="flex items-center gap-1 bg-white border border-black/10 rounded-full px-3 py-1 text-xs text-primary font-medium">
+                                            <span class="material-symbols-outlined text-[14px]">analytics</span> Analytics Verified
+                                        </span>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="grid grid-cols-2 md:grid-cols-3 gap-md">
+                                {[
+                                    { label: "MRR", val: "₹6,50,000", hl: true },
+                                    { label: "ARR", val: "₹78,00,000" },
+                                    { label: "Profit/mo", val: "₹4,25,000" },
+                                    { label: "Margin", val: "65%" },
+                                    { label: "Customers", val: "1,240" },
+                                    { label: "Growth", val: "+18%", green: true }
+                                ].map((stat, i) => (
+                                    <div key={i} class={`glass-panel p-md rounded-lg flex flex-col gap-xs relative overflow-hidden ${stat.hl ? 'bg-gradient-to-t from-primary/5 to-transparent' : ''}`}>
+                                        <span class="text-xs text-outline font-medium">{stat.label}</span>
+                                        <span class={`text-2xl font-bold ${stat.green ? 'text-primary' : 'text-on-surface'}`}>{stat.val}</span>
+                                    </div>
+                                ))}
+                            </section>
+                            <section class="glass-panel p-md rounded-lg flex flex-col gap-md">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-xl font-bold">Revenue Analytics</h3>
+                                    <div class="flex gap-1 bg-surface-container-low rounded-lg p-1 border border-black/5">
+                                        {['1M', '6M', '1Y', 'ALL'].map(t => (
+                                            <button key={t} class={`text-xs px-3 py-1 rounded transition-all ${t === '1Y' ? 'bg-white shadow-sm border border-black/5 font-bold' : 'text-on-surface-variant hover:text-on-surface'}`}>{t}</button>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div class="h-64 w-full bg-surface-container-low rounded border border-black/5 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/5 via-white to-primary/5">
+                                        <svg class="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                            <path d="M0 40 L0 35 Q 20 25, 40 30 T 80 10 T 100 5 L 100 40 Z" fill="rgba(225, 29, 72, 0.05)" />
+                                            <path d="M0 35 Q 20 25, 40 30 T 80 10 T 100 5" fill="none" stroke="#e11d48" stroke-width="0.5" />
+                                        </svg>
+                                    </div>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs text-outline font-medium tracking-widest uppercase">Growth Trend Visualization</span>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <aside class="w-full lg:w-1/3 flex flex-col gap-md">
+                            <div class="glass-panel p-md rounded-lg flex flex-col gap-md active-glow relative">
+                                <div class="flex flex-col gap-xs">
+                                    <span class="text-xs text-outline uppercase tracking-wider font-bold">Asking Price</span>
+                                    <span class="text-4xl font-bold text-on-surface">₹79,00,000</span>
+                                </div>
+                                <div class="flex flex-col gap-sm mt-4">
+                                    <button class="w-full bg-primary text-on-primary font-bold py-3 rounded-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">Make an Offer</button>
+                                    <button class="w-full border border-black/10 font-bold py-3 rounded-lg hover:bg-black/5 transition-all">Contact Seller</button>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-md rounded-lg flex flex-col gap-md">
+                                <h3 class="text-lg font-bold mb-2">About the Seller</h3>
+                                <div class="flex items-center gap-sm">
+                                    <div class="w-12 h-12 rounded-full overflow-hidden border border-black/10">
+                                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOkY9CPM4FSbLeM4QUM6V_Pveop-Qc9LY99Ct8zefei_ws9IPh4OUWLOnx5kAbGgQ-fpOlWyuYE9KkzcqSdxBnjwq8PgUczt690tjAoKiGAKRhhGbYbY86taH4oW92JgFTfQPIXtZMO_s2hpBHnhY9Hh2BrBvaved3wOZnl5EY3b23LSAwNPzyxGpvvHs6l-IPOfHNFUlPmz7PtWnTR6F4KhlpMSWWtD8y6EAo6ihkfkoqHqckZNYNWw" class="w-full h-full object-cover" />
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="font-bold flex items-center gap-1">Alex Morgan <span class="material-symbols-outlined text-[16px] text-primary">verified</span></span>
+                                        <span class="text-xs text-outline">Joined 2021</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-sm pt-4 border-t border-black/10">
+                                    <div class="flex flex-col">
+                                        <span class="text-lg font-bold">8</span>
+                                        <span class="text-[10px] text-outline uppercase font-bold">Sold</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-lg font-bold">$420K</span>
+                                        <span class="text-[10px] text-outline uppercase font-bold">Volume</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-lg font-bold">98%</span>
+                                        <span class="text-[10px] text-outline uppercase font-bold">Rate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const DashboardPage = () => {
+            const navigate = useNavigate();
+            return (
+                <div class="bg-background min-h-screen">
+                    <TopNavBar />
+                    <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none">
+                        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary blur-[150px] opacity-10"></div>
+                        <div class="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-primary blur-[120px] opacity-5"></div>
+                    </div>
+                    <main class="flex-grow pt-24 pb-xl px-gutter max-w-screen-2xl mx-auto w-full flex flex-col gap-lg">
+                        <header>
+                            <h1 class="text-4xl font-bold text-on-surface">Good morning, Alex.</h1>
+                            <p class="text-lg text-on-surface-variant">Here are businesses matching your acquisition goals.</p>
+                        </header>
+                        <section class="grid grid-cols-2 md:grid-cols-4 gap-md">
+                            {[
+                                { icon: "bookmark", label: "Saved", val: "12" },
+                                { icon: "real_estate_agent", label: "Active Offers", val: "3" },
+                                { icon: "chat", label: "Messages", val: "7" },
+                                { icon: "handshake", label: "Active Deals", val: "1", trend: true }
+                            ].map((stat, i) => (
+                                <div key={i} class="glass-panel p-md rounded-xl ambient-glow transition-all relative overflow-hidden">
+                                    <div class="flex flex-col gap-xs z-10 relative">
+                                        <span class="text-sm text-on-surface-variant flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-xl">{stat.icon}</span>
+                                            {stat.label}
+                                        </span>
+                                        <span class="text-3xl font-bold text-on-surface">{stat.val}</span>
+                                    </div>
+                                    {stat.trend && (
+                                        <svg class="absolute bottom-0 right-0 w-full h-1/2 opacity-20 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 30">
+                                            <path class="sparkline-fill" d="M0 30 L0 25 L20 15 L40 20 L60 5 L80 10 L100 0 L100 30 Z"></path>
+                                            <path class="sparkline-svg" d="M0 25 L20 15 L40 20 L60 5 L80 10 L100 0"></path>
+                                        </svg>
+                                    )}
+                                </div>
+                            ))}
+                        </section>
+                        <section class="flex flex-col gap-md">
+                            <h2 class="text-2xl font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                                Recommended for You
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                                {[
+                                    { name: "DataSync Pro", type: "B2B SaaS • Automation", price: "₹45,00,000", mrr: "₹3,20,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQo9dDXOoBIsO7QDKzWLR1swOocGgy6ylYr_pqhzJNuZaMQjPjK-ozj8Nn0hEqGrgTvUPetNTCWrHQieZhnx-rnjXVPM44i_3YcukOE5UPYfQbsCapIyfRc2Ltw4pmYHXQ3xcwiSnovL0Ts1xUTjbsm_jF_W49FhZD0Qvn-et5zNjwIoXBDZb0f3pYgPpOZ_TT7mpWs8n4eKVB8_ccB_ArpzmqI-DlR-RDAEcaXpI1VaQCA3aJVnUagg" },
+                                    { name: "StoreFront Analytics", type: "Shopify App • Analytics", price: "₹18,50,000", mrr: "₹1,45,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdUQTEOJc4Pj8PclBRKrtwI2rBZs6NRJOS2I1Lh273OQRUXJIIcs2w9MgKagiQ3GyCU7FkT1rfYerO7VxxA9Resdw--7QeiFI8UZQGG8Y16fAdQVUYSQIORB4S_v1Y8DUjsMMcCzCd2-3YiyyzN895PBCEvJuWV2jY9aLAkJhH4YzfTkmVW_YAQj98IIlIvGGAueTRjW2Rqbs9zEevvc4sZ5XPaoJnwPEs9NNliEr-fnlnR5lALoH6zQ" },
+                                    { name: "VaultDocs AI", type: "B2B SaaS • Productivity", price: "₹85,00,000", mrr: "₹6,80,000", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCT6-nrxZyOMcSW6xdbQggJQNMB9piQ3gRYfrDmps0eKPWK0lj3Asj5CMnorZjAmN926c9Kq2I1pLy3hgN9Ri3umfJ8PUHCgcPYC3B5CzwJB73z64K6pe9Z7IFF781d4PML-IUe-ZcxKHHBBUrMPAG8mj5E1KGCx8F8YyTTgt716Itc8hZBWYEBj5F-aUHMWDCBJ5Plpi9fTW1fJIyDrXfOif88OcWSR_AJ4sKzfr3fVeh6jxEA_V6ETg" }
+                                ].map((biz, i) => (
+                                    <div key={i} class="glass-panel rounded-xl overflow-hidden ambient-glow transition-all cursor-pointer group">
+                                        <div class="h-40 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `url('${biz.img}')` }}></div>
+                                        <div class="p-md flex flex-col gap-sm">
+                                            <div>
+                                                <h3 class="font-bold text-lg">{biz.name}</h3>
+                                                <p class="text-sm text-on-surface-variant">{biz.type}</p>
+                                            </div>
+                                            <div class="mt-2 pt-2 border-t border-surface-variant flex justify-between">
+                                                <div class="flex flex-col"><span class="text-[10px] text-outline uppercase font-bold">Asking</span><span class="font-bold">{biz.price}</span></div>
+                                                <div class="flex flex-col items-end"><span class="text-[10px] text-outline uppercase font-bold">MRR</span><span class="text-primary font-bold">{biz.mrr}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                        <section class="flex flex-col gap-md mb-xl">
+                            <h2 class="text-2xl font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">assignment</span>
+                                Your Offers
+                            </h2>
+                            <div class="glass-panel rounded-xl overflow-hidden overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead class="bg-surface-container/50 border-b border-surface-variant">
+                                        <tr>
+                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Business</th>
+                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Offer (₹)</th>
+                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Status</th>
+                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase">Updated</th>
+                                            <th class="p-md text-xs font-bold text-on-surface-variant uppercase text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-surface-variant">
+                                        {[
+                                            { biz: "MailFlow AI", cat: "Email Marketing", amt: "₹12,00,000", status: "Counter Offer", color: "tertiary", time: "2h ago" },
+                                            { biz: "FormBuilder Plus", cat: "Dev Tools", amt: "₹5,50,000", status: "Accepted", color: "primary", time: "1d ago" }
+                                        ].map((offer, i) => (
+                                            <tr key={i} class="hover:bg-surface-variant/30 transition-colors">
+                                                <td class="p-md">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold">{offer.biz}</span>
+                                                        <span class="text-xs text-on-surface-variant">{offer.cat}</span>
+                                                    </div>
+                                                </td>
+                                                <td class="p-md font-bold">{offer.amt}</td>
+                                                <td class="p-md">
+                                                    <span class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${offer.color === 'primary' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-tertiary-container/20 text-tertiary border-tertiary/20'}`}>
+                                                        <span class={`w-1.5 h-1.5 rounded-full ${offer.color === 'primary' ? 'bg-primary' : 'bg-tertiary'}`}></span>
+                                                        {offer.status}
+                                                    </span>
+                                                </td>
+                                                <td class="p-md text-sm text-on-surface-variant">{offer.time}</td>
+                                                <td class="p-md text-right">
+                                                    <button class="text-primary font-bold hover:underline">View Deal</button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const App = () => {
+            const { pathname } = useLocation();
+            
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, [pathname]);
+
+            return (
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/marketplace" element={<MarketplacePage />} />
+                    <Route path="/listing/ai-invoice-pro" element={<ListingDetailPage />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                </Routes>
+            );
+        };
+
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(
+            <MemoryRouter>
+                <App />
+            </MemoryRouter>
+        );
+    </script>
+</body>
+</html>
